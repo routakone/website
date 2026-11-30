@@ -8,8 +8,10 @@ import { PipelineStack, PipelineStackProps } from '../lib/pipeline';
 
 interface Config {
   name: string;
-  ssm_config_version: number;
 }
+
+// The contents of the ssm parameter, see config.yaml.template
+type SsmConfig = Pick<PipelineStackProps, 'zone' | 'hostedZoneId' | 'repo' | 'branch' | 'email' | 'connectionArn' | 'pubkey'>;
 
 // CommonJS requirement
 async function main() {
@@ -34,7 +36,7 @@ async function main() {
   });
   const ssmOut: GetParameterCommandOutput = await ssm.send(ssmCmd);
   console.log(`Using config version ${ssmOut.Parameter!.Version!}`);
-  const config: PipelineStackProps = yaml.load(ssmOut.Parameter!.Value!) as PipelineStackProps;
+  const config = yaml.load(ssmOut.Parameter!.Value!) as Partial<SsmConfig>;
   if (!config.zone) {
     throw new Error('Zone variable missing.');
   }
@@ -57,7 +59,18 @@ async function main() {
     throw new Error('Pubkey variable missing.');
   }
 
-  const pipeline = new PipelineStack(app, localconfig.name, { ...config, name: localconfig.name, env });
+  // Pass only the known keys so that the parameter cannot set other stack props
+  const pipeline = new PipelineStack(app, localconfig.name, {
+    name: localconfig.name,
+    env,
+    zone: config.zone,
+    hostedZoneId: config.hostedZoneId,
+    repo: config.repo,
+    branch: config.branch,
+    email: config.email,
+    connectionArn: config.connectionArn,
+    pubkey: config.pubkey,
+  });
 
   cdk.Tags.of(pipeline).add('Project', localconfig.name);
 
