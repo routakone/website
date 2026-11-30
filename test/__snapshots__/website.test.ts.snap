@@ -437,6 +437,31 @@ exports[`website 1`] = `
       },
       "Type": "AWS::Route53::RecordSet",
     },
+    "SiteAliasRecordIpv6EB6E7E96": {
+      "Properties": {
+        "AliasTarget": {
+          "DNSName": {
+            "Fn::GetAtt": [
+              "SiteDistribution3FF9535D",
+              "DomainName",
+            ],
+          },
+          "HostedZoneId": {
+            "Fn::FindInMap": [
+              "AWSCloudFrontPartitionHostedZoneIdMap",
+              {
+                "Ref": "AWS::Partition",
+              },
+              "zoneId",
+            ],
+          },
+        },
+        "HostedZoneId": "testId",
+        "Name": "www.test.",
+        "Type": "AAAA",
+      },
+      "Type": "AWS::Route53::RecordSet",
+    },
     "SiteApexAliasRecord7A87C51C": {
       "Properties": {
         "AliasTarget": {
@@ -459,6 +484,31 @@ exports[`website 1`] = `
         "HostedZoneId": "testId",
         "Name": "test.",
         "Type": "A",
+      },
+      "Type": "AWS::Route53::RecordSet",
+    },
+    "SiteApexAliasRecordIpv6458DA6F0": {
+      "Properties": {
+        "AliasTarget": {
+          "DNSName": {
+            "Fn::GetAtt": [
+              "SiteDistribution3FF9535D",
+              "DomainName",
+            ],
+          },
+          "HostedZoneId": {
+            "Fn::FindInMap": [
+              "AWSCloudFrontPartitionHostedZoneIdMap",
+              {
+                "Ref": "AWS::Partition",
+              },
+              "zoneId",
+            ],
+          },
+        },
+        "HostedZoneId": "testId",
+        "Name": "test.",
+        "Type": "AAAA",
       },
       "Type": "AWS::Route53::RecordSet",
     },

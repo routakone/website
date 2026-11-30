@@ -83,17 +83,13 @@ export class WebsiteStack extends cdk.Stack {
 
     new CfnOutput(this, 'DistributionId', { value: distribution.distributionId });
 
-    // Route53 alias record for the CloudFront distribution
-    new route53.ARecord(this, 'SiteApexAliasRecord', {
-      target: route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(distribution)),
-      zone,
-    });
+    // Route53 alias records for the CloudFront distribution
+    const target = route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(distribution));
+    new route53.ARecord(this, 'SiteApexAliasRecord', { target, zone });
+    new route53.AaaaRecord(this, 'SiteApexAliasRecordIpv6', { target, zone });
 
-    new route53.ARecord(this, 'SiteAliasRecord', {
-      recordName: 'www',
-      target: route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(distribution)),
-      zone,
-    });
+    new route53.ARecord(this, 'SiteAliasRecord', { recordName: 'www', target, zone });
+    new route53.AaaaRecord(this, 'SiteAliasRecordIpv6', { recordName: 'www', target, zone });
 
     // Deploy site contents to S3 bucket
     new s3deploy.BucketDeployment(this, 'DeployWithInvalidation', {
