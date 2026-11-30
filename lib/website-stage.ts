@@ -1,8 +1,8 @@
 import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
-import { WebsiteStack } from '../lib/website-stack';
+import { WebsiteStack } from './website-stack';
 
-export interface WebsiteProps extends cdk.StageProps {
+export interface WebsiteStageProps extends cdk.StageProps {
   zone: string;
   hostedZoneId: string;
   email: string;
@@ -11,7 +11,7 @@ export interface WebsiteProps extends cdk.StageProps {
 export class WebsiteStage extends cdk.Stage {
   public readonly website: WebsiteStack;
 
-  constructor(scope: Construct, id: string, props: WebsiteProps) {
+  constructor(scope: Construct, id: string, props: WebsiteStageProps) {
     super(scope, id, props);
 
     if (!props.env) {
@@ -26,9 +26,4 @@ export class WebsiteStage extends cdk.Stage {
       email: props.email,
     });
   }
-}
-
-export interface CertificateProps extends cdk.StageProps {
-  zone: string;
-  existingCertificateARN: string | undefined;
 }

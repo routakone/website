@@ -2,9 +2,9 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as cdk from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
-import { WebsiteProps } from '../lib/website-stage';
+import { WebsiteStageProps } from '../lib/website-stage';
 
-export const testEnv: WebsiteProps = {
+export const testEnv: WebsiteStageProps = {
   env: {
     account: '12345',
     region: 'eu-north-1',
