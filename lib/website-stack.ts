@@ -144,7 +144,7 @@ export class WebsiteStack extends cdk.Stack {
     const m4xxErrors = new cloudwatch.Metric({
       namespace: 'AWS/CloudFront',
       metricName: '4xxErrorRate',
-      period: cdk.Duration.minutes(1),
+      period: cdk.Duration.minutes(10),
       statistic: cloudwatch.Stats.AVERAGE,
       dimensionsMap: {
         DistributionId: distribution.distributionId,

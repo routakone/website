@@ -275,7 +275,7 @@ exports[`website 1`] = `
               {
                 "Ref": "SiteDistribution3FF9535D",
               },
-              "","Region","Global",{"region":"us-east-1","period":60}],["AWS/CloudFront","5xxErrorRate","DistributionId","",
+              "","Region","Global",{"region":"us-east-1","period":600}],["AWS/CloudFront","5xxErrorRate","DistributionId","",
               {
                 "Ref": "SiteDistribution3FF9535D",
               },
