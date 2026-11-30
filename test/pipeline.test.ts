@@ -1,7 +1,7 @@
 import * as cdk from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
-import { testEnv } from './env';
 import { PipelineStack } from '../lib/pipeline';
+import { testEnv } from './env';
 
 const app = new cdk.App();
 
