@@ -86,7 +86,7 @@ exports[`pipeline 1`] = `
                   "Version": "1",
                 },
                 "Configuration": {
-                  "EnvironmentVariables": "[{"name":"_PROJECT_CONFIG_HASH","type":"PLAINTEXT","value":"51889821dc53da6b227a02137142ae570d15078110a8b3ea569e220fc8d3a527"}]",
+                  "EnvironmentVariables": "[{"name":"_PROJECT_CONFIG_HASH","type":"PLAINTEXT","value":"<asset-hash>"}]",
                   "ProjectName": {
                     "Ref": "PipelineBuildSynthCdkBuildProject6BEFA8E6",
                   },
@@ -123,7 +123,7 @@ exports[`pipeline 1`] = `
                   "Version": "1",
                 },
                 "Configuration": {
-                  "EnvironmentVariables": "[{"name":"_PROJECT_CONFIG_HASH","type":"PLAINTEXT","value":"8895ced889816d1a38712c7f171247c8b68666afaaf49141937f605223285d79"}]",
+                  "EnvironmentVariables": "[{"name":"_PROJECT_CONFIG_HASH","type":"PLAINTEXT","value":"<asset-hash>"}]",
                   "ProjectName": {
                     "Ref": "PipelineUpdatePipelineSelfMutationDAA41400",
                   },
@@ -415,7 +415,7 @@ exports[`pipeline 1`] = `
     },
     "build": {
       "commands": [
-        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish fa8e14e761e0a29058a42409f160eea065c3dd13909951db47e4a0f1c44f01aa:12345-us-east-1-bc9b52ba"
+        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish <asset-hash>:12345-us-east-1-<hash>"
       ]
     }
   }
@@ -459,7 +459,7 @@ exports[`pipeline 1`] = `
     },
     "build": {
       "commands": [
-        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish a12efc822af4855efaddc35cac5d42dfa7a132ded579c17dbca95a4a89d0db43:12345-us-east-1-d178f698"
+        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish <asset-hash>:12345-us-east-1-<hash>"
       ]
     }
   }
@@ -503,7 +503,7 @@ exports[`pipeline 1`] = `
     },
     "build": {
       "commands": [
-        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish 0bcfa98d8a0e93cb713bc2560116c890a0d46888981db0552e621bada72be8ae:12345-us-east-1-03841bb9"
+        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish <asset-hash>:12345-us-east-1-<hash>"
       ]
     }
   }

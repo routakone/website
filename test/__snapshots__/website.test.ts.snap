@@ -105,7 +105,7 @@ exports[`website 1`] = `
         ],
         "Code": {
           "S3Bucket": "cdk-hnb659fds-assets-12345-us-east-1",
-          "S3Key": "a12efc822af4855efaddc35cac5d42dfa7a132ded579c17dbca95a4a89d0db43.zip",
+          "S3Key": "<asset-hash>.zip",
         },
         "Environment": {
           "Variables": {
@@ -291,7 +291,7 @@ exports[`website 1`] = `
       "Properties": {
         "Content": {
           "S3Bucket": "cdk-hnb659fds-assets-12345-us-east-1",
-          "S3Key": "fa8e14e761e0a29058a42409f160eea065c3dd13909951db47e4a0f1c44f01aa.zip",
+          "S3Key": "<asset-hash>.zip",
         },
         "Description": "/opt/awscli/aws",
       },
@@ -321,7 +321,7 @@ exports[`website 1`] = `
           "cdk-hnb659fds-assets-12345-us-east-1",
         ],
         "SourceObjectKeys": [
-          "0bcfa98d8a0e93cb713bc2560116c890a0d46888981db0552e621bada72be8ae.zip",
+          "<asset-hash>.zip",
         ],
         "WaitForDistributionInvalidation": true,
       },

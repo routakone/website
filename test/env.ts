@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as cdk from 'aws-cdk-lib';
+import { Template } from 'aws-cdk-lib/assertions';
 import { WebsiteProps } from '../lib/website-stage';
 
 export const testEnv: WebsiteProps = {
@@ -20,4 +21,16 @@ export function testApp(): cdk.App {
     fs.readFileSync(path.join(__dirname, '..', 'cdk.json'), { encoding: 'utf-8' }),
   ) as { context: Record<string, unknown> };
   return new cdk.App({ context: cdkJson.context });
+}
+
+// Asset hashes change with every site content or cdk update. Keep them out of
+// the snapshots so that the pipeline tests do not fail because of them.
+export function templateOf(stack: cdk.Stack): unknown {
+  const json = JSON.stringify(Template.fromStack(stack).toJSON());
+  return JSON.parse(
+    json
+      .replace(/[a-f0-9]{64}/g, '<asset-hash>')
+      // Publishing destination id: <asset-hash>:<account>-<region>-<hash>
+      .replace(/(<asset-hash>:[\w-]+-)[a-f0-9]{8}\b/g, '$1<hash>'),
+  );
 }
