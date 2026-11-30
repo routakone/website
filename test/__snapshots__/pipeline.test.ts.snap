@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`pipeline 1`] = `
 {
@@ -416,7 +416,7 @@ exports[`pipeline 1`] = `
     },
     "build": {
       "commands": [
-        "cdk-assets --path \\"assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json\\" --verbose publish \\"c49d356cac773d491c5f7ac148995a1181498a8e289429f8612a7f7e3814f535:12345-us-east-1-2de3fdb2\\""
+        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish fa8e14e761e0a29058a42409f160eea065c3dd13909951db47e4a0f1c44f01aa:12345-us-east-1-bc9b52ba"
       ]
     }
   }
@@ -460,7 +460,7 @@ exports[`pipeline 1`] = `
     },
     "build": {
       "commands": [
-        "cdk-assets --path \\"assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json\\" --verbose publish \\"9a1fcb4a7ecba81ad70e9d3fb241f6794497da945dae5f25924e4dd002b65f2d:12345-us-east-1-80a2d6ea\\""
+        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish a12efc822af4855efaddc35cac5d42dfa7a132ded579c17dbca95a4a89d0db43:12345-us-east-1-d178f698"
       ]
     }
   }
@@ -504,7 +504,7 @@ exports[`pipeline 1`] = `
     },
     "build": {
       "commands": [
-        "cdk-assets --path \\"assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json\\" --verbose publish \\"0bcfa98d8a0e93cb713bc2560116c890a0d46888981db0552e621bada72be8ae:12345-us-east-1-03841bb9\\""
+        "cdk-assets --path assembly-test-Website/testWebsiteWebsiteStackB2D78862.assets.json --verbose publish 0bcfa98d8a0e93cb713bc2560116c890a0d46888981db0552e621bada72be8ae:12345-us-east-1-03841bb9"
       ]
     }
   }
