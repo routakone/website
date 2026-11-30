@@ -911,7 +911,7 @@ exports[`pipeline 1`] = `
               },
               "InputTemplate": ""Pipeline test failed!"
 ""
-"        Detail: <detail>"",
+"Detail: <detail>"",
             },
           },
         ],
