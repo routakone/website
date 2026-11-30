@@ -11,6 +11,7 @@
       "jest"
     ],
     "declaration": true,
+    "isolatedModules": true,
     "strict": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
