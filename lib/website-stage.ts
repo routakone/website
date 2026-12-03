@@ -38,7 +38,7 @@ export class WebsiteStage extends cdk.Stage {
         target: props.zone,
       });
       // The site has to give up the names before they can be taken here
-      redirect.addDependency(this.website);
+      redirect.addStackDependency(this.website);
     }
   }
 }
