@@ -11,7 +11,7 @@ interface Config {
 }
 
 // The contents of the ssm parameter, see config.yaml.template
-type SsmConfig = Pick<PipelineStackProps, 'zone' | 'hostedZoneId' | 'repo' | 'branch' | 'email' | 'connectionArn' | 'pubkey'>;
+type SsmConfig = Pick<PipelineStackProps, 'zone' | 'hostedZoneId' | 'repo' | 'branch' | 'email' | 'connectionArn' | 'pubkey' | 'redirectZone' | 'redirectHostedZoneId'>;
 
 // CommonJS requirement
 async function main() {
@@ -58,6 +58,9 @@ async function main() {
   if (!config.pubkey) {
     throw new Error('Pubkey variable missing.');
   }
+  if (!config.redirectZone !== !config.redirectHostedZoneId) {
+    throw new Error('RedirectZone and redirectHostedZoneId need each other.');
+  }
 
   // Pass only the known keys so that the parameter cannot set other stack props
   const pipeline = new PipelineStack(app, localconfig.name, {
@@ -70,6 +73,8 @@ async function main() {
     email: config.email,
     connectionArn: config.connectionArn,
     pubkey: config.pubkey,
+    redirectZone: config.redirectZone,
+    redirectHostedZoneId: config.redirectHostedZoneId,
   });
 
   cdk.Tags.of(pipeline).add('Project', localconfig.name);

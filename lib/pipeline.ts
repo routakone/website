@@ -19,6 +19,8 @@ export interface PipelineStackProps extends cdk.StackProps {
   email: string;
   connectionArn: string;
   pubkey: string;
+  redirectZone?: string;
+  redirectHostedZoneId?: string;
 }
 
 export class PipelineStack extends cdk.Stack {
@@ -57,6 +59,8 @@ export class PipelineStack extends cdk.Stack {
       zone: props.zone,
       hostedZoneId: props.hostedZoneId,
       email: props.email,
+      redirectZone: props.redirectZone,
+      redirectHostedZoneId: props.redirectHostedZoneId,
     });
     cdk.Tags.of(website).add('Project', props.name);
     pipeline.addStage(website);

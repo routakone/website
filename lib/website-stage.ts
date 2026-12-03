@@ -1,11 +1,15 @@
 import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
+import { RedirectStack } from './redirect-stack';
 import { WebsiteStack } from './website-stack';
 
 export interface WebsiteStageProps extends cdk.StageProps {
   zone: string;
   hostedZoneId: string;
   email: string;
+  // A zone the site had before. Its names are redirected to the site.
+  redirectZone?: string;
+  redirectHostedZoneId?: string;
 }
 
 export class WebsiteStage extends cdk.Stage {
@@ -25,5 +29,16 @@ export class WebsiteStage extends cdk.Stage {
       hostedZoneId: props.hostedZoneId,
       email: props.email,
     });
+
+    if (props.redirectZone && props.redirectHostedZoneId) {
+      const redirect = new RedirectStack(this, 'RedirectStack', {
+        env: { account: env.account, region: 'us-east-1' },
+        zone: props.redirectZone,
+        hostedZoneId: props.redirectHostedZoneId,
+        target: props.zone,
+      });
+      // The site has to give up the names before they can be taken here
+      redirect.addDependency(this.website);
+    }
   }
 }

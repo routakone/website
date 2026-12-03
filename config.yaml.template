@@ -4,6 +4,9 @@ repo:
 branch:
 email:
 connectionArn:
+# Optional: a zone the site had before. Its names are redirected to the site.
+redirectZone:
+redirectHostedZoneId:
 pubkey: |
   -----BEGIN PGP PUBLIC KEY BLOCK-----
 
